@@ -75,6 +75,9 @@ ErrorDocument 404 /404.html
   </IfModule>
 </FilesMatch>
 
+# Kódování textových souborů (HTML, CSS, JS) posílané v hlavičce.
+AddDefaultCharset UTF-8
+
 # Bezpečnostní hlavičky.
 <IfModule mod_headers.c>
   # Web nelze vložit do cizího iframu (ochrana před clickjackingem).
@@ -87,6 +90,9 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # Web mikrofon, kameru ani geolokaci nepoužívá.
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Odkud smí stránka načítat skripty, styly, obrázky a kam smí odesílat data
+  # (vlastní web, Google Analytics po souhlasu, Formspree pro formulář).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; form-action 'self' https://formspree.io; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 </IfModule>
 
 # Cache statických souborů v prohlížeči (PageSpeed: "efektivní cache").
