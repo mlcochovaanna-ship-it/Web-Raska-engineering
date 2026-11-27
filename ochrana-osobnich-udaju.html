@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ochrana osobních údajů | Raška engineering s.r.o.</title>
+  <meta name="description" content="Jak Raška engineering zpracovává osobní údaje z poptávek a kontaktního formuláře a jaká máte práva.">
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Favicon -->
+  <link rel="icon" href="Obrazky/Spolecne/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="Obrazky/Spolecne/favicon.png">
+
+  <!-- Styly -->
+  <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261127a">
+</head>
+<body>
+  <a class="skip-link" href="#hlavni-obsah">Přeskočit na hlavní obsah</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <defs>
+      <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.4 21 3 14.6 3 6a2 2 0 0 1 1-2Z"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="m3 7 9 6 9-6"/>
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16M13 5l7 7-7 7"/>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M14 9h2.5V6.2c-.4-.05-1.9-.2-3-.2-3 0-4.5 1.8-4.5 4.4V13H6.5v3h2.5v7h3v-7h2.6l.4-3H12v-2.3c0-.9.3-1.7 2-1.7Z"/>
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17" cy="7" r="0.9" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="icon-linkedin-cutout" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M6.5 3.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3ZM5.75 10.5h2.3v7.2h-2.3ZM6.9 6.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6ZM10.55 10.5h2.2v1.1c.5-.8 1.4-1.3 2.5-1.3 2 0 3 1.3 3 3.6v3.8h-2.3v-3.4c0-1-.4-1.7-1.4-1.7-.8 0-1.4.6-1.6 1.1-.1.2-.1.5-.1.8v3.2h-2.3V10Z"/>
+      </symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2.5" y="6" width="19" height="12" rx="4"/>
+        <path d="M10.5 9.7v4.6l4-2.3Z" fill="currentColor" stroke="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============================= HLAVIČKA ============================= -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <div class="nav-shell-inner">
+        <a class="brand" href="/" aria-label="Raška engineering – domovská stránka">
+          <img class="brand-logo" src="Obrazky/Spolecne/logo-white.png" width="616" height="532" alt="Raška engineering s.r.o. – logo">
+        </a>
+
+        <nav aria-label="Hlavní navigace">
+          <ul class="nav-list">
+            <li><a href="/">Domů</a></li>
+            <li><a href="/elektro-sluzby">Elektro služby</a></li>
+            <li><a href="/fotovoltaika">Fotovoltaika</a></li>
+            <li><a href="/prumyslova-reseni">Průmyslová řešení</a></li>
+            <li><a href="/o-nas">O nás</a></li>
+            <li><a href="/kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="lang-switch" href="/en/privacy-policy" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <a class="btn btn-accent nav-phone-cta" href="tel:+420733686898">
+            <svg aria-hidden="true"><use href="#icon-phone"></use></svg>
+            <span>+420&nbsp;733&nbsp;686&nbsp;898</span>
+          </a>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="mobilni-menu" aria-label="Otevřít menu">
+            <svg class="icon-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+            <svg class="icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobilni-menu" class="mobile-nav" aria-label="Mobilní navigace">
+      <ul>
+        <li><a href="/">Domů</a></li>
+        <li><a href="/elektro-sluzby">Elektro služby</a></li>
+        <li><a href="/fotovoltaika">Fotovoltaika</a></li>
+        <li><a href="/prumyslova-reseni">Průmyslová řešení</a></li>
+        <li><a href="/o-nas">O nás</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+      <a class="btn btn-accent btn-block" href="tel:+420733686898">
+        <svg aria-hidden="true"><use href="#icon-phone"></use></svg>
+        <span>+420&nbsp;733&nbsp;686&nbsp;898</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="hlavni-obsah">
+    <!-- ============================= HERO ============================= -->
+    <section class="page-hero">
+      <div class="page-hero-split" data-reveal>
+        <div class="page-hero-content page-hero-content--wide">
+          <h1>Zásady ochrany osobních údajů</h1>
+          <p class="lead">Jak zpracováváme osobní údaje, které nám poskytnete přes kontaktní formulář, e-mailem nebo telefonicky, a&nbsp;jaká máte práva.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container legal-content">
+        <h2>1. Správce osobních údajů</h2>
+        <p>Správcem vašich osobních údajů je společnost:</p>
+        <p>Raška engineering s.r.o.<br>
+        Olšany u&nbsp;Prostějova 24, 798&nbsp;14 Olšany u&nbsp;Prostějova<br>
+        IČO: 10790659<br>
+        zapsaná u&nbsp;Krajského soudu v&nbsp;Brně, oddíl C, vložka 122874<br>
+        E-mail: <a href="mailto:administrace@raskaengineering.cz">administrace@raskaengineering.cz</a><br>
+        Telefon: <a href="tel:+420733686898">+420&nbsp;733&nbsp;686&nbsp;898</a></p>
+        <p>Osobní údaje zpracováváme v&nbsp;souladu s&nbsp;nařízením Evropského parlamentu a&nbsp;Rady (EU) 2016/679 (GDPR) a&nbsp;souvisejícími právními předpisy. Pověřence pro ochranu osobních údajů jsme nejmenovali, protože nám to právní předpisy neukládají.</p>
+
+        <h2>2. Jaké osobní údaje zpracováváme</h2>
+        <p>Prostřednictvím kontaktního formuláře zpracováváme údaje, které nám sami poskytnete:</p>
+        <ul>
+          <li>jméno a&nbsp;příjmení,</li>
+          <li>telefonní číslo,</li>
+          <li>e-mailovou adresu,</li>
+          <li>služby, o&nbsp;které máte zájem,</li>
+          <li>obsah vaší zprávy.</li>
+        </ul>
+        <p>Pokud nás kontaktujete e-mailem nebo telefonicky, zpracováváme údaje, které nám při tom sdělíte. Pokud spolu uzavřeme smlouvu, zpracováváme také údaje potřebné k&nbsp;jejímu plnění a&nbsp;fakturaci, například adresu místa realizace nebo fakturační údaje.</p>
+        <p>Při návštěvě webu se navíc automaticky ukládají technické údaje, které váš prohlížeč odesílá každému webu: IP adresa, datum a&nbsp;čas návštěvy, navštívená stránka a&nbsp;typ prohlížeče. Ukládá je poskytovatel webhostingu do záznamů serveru (logů).</p>
+        <p>O&nbsp;cookies a&nbsp;měření návštěvnosti informujeme v&nbsp;<a href="/zasady-cookies">Zásadách cookies</a>.</p>
+
+        <h2>3. Účely a&nbsp;právní základ zpracování</h2>
+        <ul>
+          <li><strong>Vyřízení poptávky a&nbsp;příprava nabídky.</strong> Jde o&nbsp;opatření přijatá před uzavřením smlouvy na vaši žádost (čl. 6 odst. 1 písm. b GDPR).</li>
+          <li><strong>Plnění smlouvy</strong>, pokud ji spolu uzavřeme (čl. 6 odst. 1 písm. b GDPR).</li>
+          <li><strong>Plnění zákonných povinností</strong>, zejména účetních a&nbsp;daňových (čl. 6 odst. 1 písm. c GDPR).</li>
+          <li><strong>Odpovědi na dotazy, které nesměřují k&nbsp;uzavření smlouvy.</strong> Zpracování je založeno na našem oprávněném zájmu odpovědět na vaši zprávu (čl. 6 odst. 1 písm. f GDPR).</li>
+          <li><strong>Zajištění provozu a&nbsp;bezpečnosti webu</strong>, včetně ochrany formuláře před spamem. Zpracování je založeno na našem oprávněném zájmu na bezpečném a&nbsp;funkčním webu (čl. 6 odst. 1 písm. f GDPR).</li>
+          <li><strong>Měření návštěvnosti webu</strong>, jen s&nbsp;vaším souhlasem (čl. 6 odst. 1 písm. a&nbsp;GDPR). Podrobnosti najdete v&nbsp;<a href="/zasady-cookies">Zásadách cookies</a>.</li>
+        </ul>
+        <p>Vaše údaje nepoužíváme k&nbsp;zasílání obchodních sdělení a&nbsp;nikomu je neprodáváme.</p>
+
+        <h2>4. Musíte nám údaje poskytnout?</h2>
+        <p>Poskytnutí údajů není zákonným ani smluvním požadavkem a&nbsp;nemáte povinnost nám je sdělit. Bez kontaktních údajů vám ale nemůžeme na poptávku odpovědět.</p>
+
+        <h2>5. Jak dlouho údaje uchováváme</h2>
+        <ul>
+          <li>Údaje z&nbsp;poptávek a&nbsp;související komunikace uchováváme po dobu nezbytnou k&nbsp;jejich vyřízení, nejdéle však 1 rok od posledního kontaktu, pokud mezi námi nevznikne smluvní vztah.</li>
+          <li>Údaje související se smlouvou uchováváme po dobu jejího plnění a&nbsp;poté po dobu, kterou stanoví právní předpisy, zejména zákon o&nbsp;účetnictví a&nbsp;zákon o&nbsp;dani z&nbsp;přidané hodnoty.</li>
+          <li>Technické záznamy serveru uchovává poskytovatel webhostingu jen po dobu nezbytnou k&nbsp;zajištění provozu a&nbsp;bezpečnosti webu.</li>
+          <li>Údaje z&nbsp;měření návštěvnosti uchováváme nejvýše 14 měsíců.</li>
+        </ul>
+
+        <h2>6. Komu údaje předáváme</h2>
+        <p>Vaše údaje zpřístupňujeme jen zpracovatelům, kteří nám pomáhají zajistit provoz webu a&nbsp;komunikaci, a&nbsp;to v&nbsp;rozsahu nezbytném pro daný účel:</p>
+        <ul>
+          <li>Formspree, Inc. (USA): technické zpracování a&nbsp;doručení zpráv z&nbsp;kontaktního formuláře,</li>
+          <li>Seznam.cz, a.s. (Česká republika): e-mailové schránky, do kterých zprávy přicházejí,</li>
+          <li>Webkitty hosting s.r.o. (Česká republika): webhosting, technicky zajišťovaný společností 20i Ltd (Spojené království),</li>
+          <li>Google Ireland Limited (Irsko): měření návštěvnosti, jen pokud jste k&nbsp;němu udělili souhlas,</li>
+          <li>externí účetní nebo daňový poradce: vedení účetnictví a&nbsp;plnění daňových povinností.</li>
+        </ul>
+        <p>Údaje můžeme předat také orgánům veřejné moci, pokud nám to ukládá zákon.</p>
+
+        <h2>7. Předávání mimo Evropskou unii</h2>
+        <ul>
+          <li>Společnost Formspree, Inc. sídlí v&nbsp;USA. Předání probíhá na základě standardních smluvních doložek schválených Evropskou komisí (čl. 46 odst. 2 písm. c GDPR). Více v&nbsp;<a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">zásadách ochrany soukromí Formspree</a>.</li>
+          <li>Google může údaje z&nbsp;měření návštěvnosti zpracovávat i&nbsp;v&nbsp;USA. Společnost Google LLC je zapojena do rámce EU-U.S. Data Privacy Framework, pro který platí rozhodnutí Evropské komise o&nbsp;odpovídající ochraně (čl. 45 GDPR).</li>
+          <li>Pro Spojené království platí rozhodnutí Evropské komise o&nbsp;odpovídající úrovni ochrany osobních údajů.</li>
+        </ul>
+
+        <h2>8. Vaše práva</h2>
+        <p>V&nbsp;souvislosti se zpracováním osobních údajů máte právo:</p>
+        <ul>
+          <li>požadovat přístup ke svým osobním údajům,</li>
+          <li>požadovat opravu nepřesných nebo neúplných údajů,</li>
+          <li>požadovat výmaz údajů, pokud jsou splněny zákonné podmínky,</li>
+          <li>požadovat omezení zpracování,</li>
+          <li>vznést námitku proti zpracování založenému na našem oprávněném zájmu,</li>
+          <li>požadovat přenositelnost údajů,</li>
+          <li>kdykoli odvolat udělený souhlas, aniž by tím bylo dotčeno zpracování před jeho odvoláním,</li>
+          <li>podat stížnost u&nbsp;<a href="https://uoou.gov.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>, Pplk. Sochora 27, 170&nbsp;00 Praha 7.</li>
+        </ul>
+        <p>Svá práva můžete uplatnit e-mailem na <a href="mailto:administrace@raskaengineering.cz">administrace@raskaengineering.cz</a>. Na vaši žádost odpovíme bez zbytečného odkladu, nejpozději do jednoho měsíce.</p>
+
+        <h2>9. Automatizované rozhodování</h2>
+        <p>K&nbsp;automatizovanému rozhodování ani profilování nedochází.</p>
+
+        <h2>10. Zabezpečení osobních údajů</h2>
+        <p>Přijímáme odpovídající technická a&nbsp;organizační opatření, která chrání osobní údaje před neoprávněným přístupem, ztrátou, zneužitím nebo jiným neoprávněným zpracováním.</p>
+
+        <p class="legal-updated">Poslední aktualizace: 27.&nbsp;11.&nbsp;2026</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= PATIČKA ============================= -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Raška engineering – domovská stránka">
+          <img class="brand-logo" src="Obrazky/Spolecne/logo-white-footer.png" width="616" height="532" alt="Raška engineering s.r.o. – logo">
+        </a>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/raskaengineering.cz" aria-label="Facebook Raška engineering" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icon-facebook"></use></svg>
+          </a>
+          <a href="https://www.instagram.com/raskaengineering/" aria-label="Instagram Raška engineering" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icon-instagram"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/raška-engineering/" aria-label="LinkedIn Raška engineering" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icon-linkedin-cutout"></use></svg>
+          </a>
+          <a href="https://www.youtube.com/@Raskaengineering" aria-label="YouTube Raška engineering" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icon-youtube"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Kontakt</h3>
+        <div class="footer-contact-primary">
+          <a href="tel:+420733686898">
+            <svg aria-hidden="true"><use href="#icon-phone"></use></svg>
+            +420&nbsp;733&nbsp;686&nbsp;898
+          </a>
+          <a href="mailto:zdenek@raskaengineering.cz">
+            <svg aria-hidden="true"><use href="#icon-mail"></use></svg>
+            zdenek@raskaengineering.cz
+          </a>
+          <a href="mailto:servis@raskaengineering.cz">
+            <svg aria-hidden="true"><use href="#icon-mail"></use></svg>
+            servis@raskaengineering.cz
+          </a>
+          <a href="mailto:administrace@raskaengineering.cz">
+            <svg aria-hidden="true"><use href="#icon-mail"></use></svg>
+            administrace@raskaengineering.cz
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Identifikační údaje</h3>
+        <address class="footer-address">
+          Raška engineering s.r.o.<br>
+          Olšany u&nbsp;Prostějova 24<br>
+          798&nbsp;14 Olšany u&nbsp;Prostějova
+        </address>
+        <p class="footer-legal">
+          IČO: 10790659 &nbsp;•&nbsp; DIČ: CZ10790659<br>
+          Zapsaná u&nbsp;Krajského soudu v&nbsp;Brně, oddíl C, vložka 122874
+        </p>
+      </div>
+
+      <div class="footer-col footer-nav-col">
+        <h3>Navigace</h3>
+        <ul>
+          <li><a href="/">Domů</a></li>
+          <li><a href="/elektro-sluzby">Elektro služby</a></li>
+          <li><a href="/fotovoltaika">Fotovoltaika</a></li>
+          <li><a href="/prumyslova-reseni">Průmyslová řešení</a></li>
+          <li><a href="/o-nas">O nás</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Copyright &copy; 2026 Raška engineering s.r.o. Webdesign <a href="https://harmonickyweb.cz" target="_blank" rel="noopener">harmonickyweb.cz</a></p>
+      <p class="footer-meta"><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a><span class="footer-meta-sep" aria-hidden="true">•</span><a href="/zasady-cookies">Zásady cookies</a><span class="footer-meta-sep" aria-hidden="true">•</span><button type="button" class="footer-cookie-btn" data-cookie-settings>Nastavení cookies</button></p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261127a"></script>
+</body>
+</html>

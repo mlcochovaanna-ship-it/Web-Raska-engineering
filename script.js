@@ -161,6 +161,8 @@
     return ok;
   };
 
+  const formEndpoint = 'https://' + ['formspree', 'io'].join('.') + '/f/' + ['mdek', 'kldj'].join('');
+
   const forms = document.querySelectorAll('form[data-honeypot]');
   forms.forEach((form) => {
     const alertBox = form.querySelector('.form-alert-box');
@@ -189,6 +191,7 @@
       }
       if (alertBox) alertBox.textContent = '';
 
+      form.action = formEndpoint;
       const thanksUrl = form.dataset.thanks;
       if (!thanksUrl || !window.fetch) {
         form.submit();
@@ -317,6 +320,135 @@
     relayout();
     document.fonts?.ready.then(() => { lastWidth = 0; relayout(); });
   }
+
+  /* 7) Cookie lišta + Google Analytics (jen se souhlasem) ------------------- */
+  const GA_ID = 'G-Y9W030JCPM';
+  const CONSENT_KEY = 'cookieConsent';
+  const CONSENT_DAYS = 365;
+  const isEnPage = document.documentElement.lang === 'en';
+  const consentText = isEnPage
+    ? {
+        title: 'We use cookies',
+        close: 'Close and decide later',
+        text: 'Cookies help us make sure the website works properly. With your consent, we also use them to measure traffic through Google Analytics. You can change your preferences at any time in Cookie settings in the website footer. For more information, see our <a href="/en/cookie-policy">Cookie policy</a>.',
+        accept: 'Allow cookies',
+        reject: 'Reject',
+      }
+    : {
+        title: 'Používáme cookies',
+        close: 'Zavřít a rozhodnout později',
+        text: 'Soubory cookies nám pomáhají zajistit správné fungování webu. S&nbsp;vaším souhlasem je využíváme také k&nbsp;měření návštěvnosti prostřednictvím služby Google Analytics. Své preference můžete kdykoli změnit v&nbsp;Nastavení cookies v&nbsp;patičce webu. Více informací najdete v&nbsp;<a href="/zasady-cookies">Zásadách cookies</a>.',
+        accept: 'Povolit cookies',
+        reject: 'Odmítnout',
+      };
+
+  const readConsent = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+      if (!data || (data.v !== 'granted' && data.v !== 'denied')) return null;
+      if (Date.now() - data.t > CONSENT_DAYS * 864e5) return null;
+      return data.v;
+    } catch (e) { return null; }
+  };
+
+  const saveConsent = (value) => {
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: value, t: Date.now() })); } catch (e) {}
+  };
+
+  const isLiveHost = /(^|\.)raskaengineering\.cz$/.test(location.hostname);
+
+  const loadAnalytics = () => {
+    if (!isLiveHost || window.gaLoaded) return;
+    window.gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { allow_google_signals: false });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+  };
+
+  const removeAnalyticsCookies = () => {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach((c) => {
+      const name = c.split('=')[0].trim();
+      if (!/^_ga/.test(name)) return;
+      [host, '.' + host, ''].forEach((domain) => {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (domain ? '; domain=' + domain : '');
+      });
+    });
+  };
+
+  const DISMISS_KEY = 'cookieBarDismissed';
+  const isDismissed = () => {
+    try { return sessionStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  };
+
+  let cookieBar = null;
+  const closeCookieBar = () => {
+    if (!cookieBar) return;
+    cookieBar.remove();
+    cookieBar = null;
+  };
+
+  const openCookieBar = () => {
+    if (cookieBar) return;
+    cookieBar = document.createElement('div');
+    cookieBar.className = 'cookie-bar';
+    cookieBar.setAttribute('role', 'region');
+    cookieBar.setAttribute('aria-labelledby', 'cookie-bar-title');
+    cookieBar.innerHTML =
+      '<button type="button" class="cookie-bar-close" data-consent-close aria-label="' + consentText.close + '">' +
+      '<svg aria-hidden="true"><use href="#icon-close"></use></svg></button>' +
+      '<div class="cookie-bar-body">' +
+      '<p class="cookie-bar-title" id="cookie-bar-title">' + consentText.title + '</p>' +
+      '<p class="cookie-bar-text">' + consentText.text + '</p>' +
+      '</div>' +
+      '<div class="cookie-bar-actions">' +
+      '<button type="button" class="btn btn-outline-dark" data-consent="denied">' + consentText.reject + '</button>' +
+      '<button type="button" class="btn btn-outline-dark" data-consent="granted">' + consentText.accept + '</button>' +
+      '</div>';
+    cookieBar.addEventListener('click', (e) => {
+      if (e.target.closest('[data-consent-close]')) {
+        try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch (err) {}
+        closeCookieBar();
+        return;
+      }
+      const btn = e.target.closest('[data-consent]');
+      if (!btn) return;
+      const value = btn.dataset.consent;
+      const previous = readConsent();
+      saveConsent(value);
+      closeCookieBar();
+      if (value === 'granted') {
+        loadAnalytics();
+      } else {
+        removeAnalyticsCookies();
+        if (previous === 'granted' && window.gaLoaded) location.reload();
+      }
+    });
+    document.body.appendChild(cookieBar);
+  };
+
+  const consent = readConsent();
+  if (consent === 'granted') loadAnalytics();
+  else if (consent === null && !isDismissed()) openCookieBar();
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openCookieBar();
+      const first = cookieBar && cookieBar.querySelector('button');
+      if (first) first.focus();
+    });
+  });
 
   const returnBtn = document.querySelector('[data-return]');
   if (returnBtn) {

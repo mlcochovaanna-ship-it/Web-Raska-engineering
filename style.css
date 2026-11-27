@@ -2680,3 +2680,184 @@ p {
 @media (max-width: 767px) {
   .error-page { padding-top: calc(var(--header-height) + var(--section-padding-mobile)); padding-bottom: var(--section-padding-mobile); }
 }
+
+/* --------------------------------------------------------------------------
+   Cookie lišta
+   -------------------------------------------------------------------------- */
+.cookie-bar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 1000;
+  transform: translateX(-50%);
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg), 0 2px 8px rgba(22, 58, 104, 0.12);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+}
+
+.cookie-bar-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.cookie-bar-close svg { width: 1.1rem; height: 1.1rem; }
+
+.cookie-bar-close:hover {
+  background: var(--color-bg-blue);
+  color: var(--color-primary-dark);
+}
+
+.cookie-bar-title {
+  margin: 0 var(--space-8) var(--space-2) 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.cookie-bar-text { margin: 0; }
+
+.cookie-bar-text a {
+  color: var(--color-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cookie-bar-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.cookie-bar-actions .btn {
+  flex: 1 1 0;
+  padding-block: 0.55rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .cookie-bar {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .cookie-bar-actions {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cookie-bar-actions .btn { min-width: 8.5rem; }
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 639px) {
+  .footer-meta { flex-direction: column; gap: var(--space-2); }
+  .footer-meta-sep { display: none; }
+}
+
+.footer-cookie-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.footer-cookie-btn:hover { color: var(--color-white); }
+
+/* --------------------------------------------------------------------------
+   Textová stránka (Zásady cookies)
+   -------------------------------------------------------------------------- */
+.legal-content {
+  max-width: 760px;
+}
+
+.legal-content h2 {
+  font-size: var(--fs-h3);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+
+.legal-content h2:first-child { margin-top: 0; }
+
+.legal-content h3 {
+  font-size: var(--fs-h4);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+}
+
+.legal-content a { color: var(--color-primary); font-weight: 600; }
+
+.legal-content ul { padding-left: 1.25rem; list-style: disc; }
+.legal-content li { margin-bottom: var(--space-2); }
+
+.legal-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.legal-table th,
+.legal-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  background: var(--color-bg-blue);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.legal-table code { font-size: 0.95em; }
+
+.legal-updated {
+  margin-top: var(--space-12);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+.form-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-note a:hover { color: var(--color-primary); }
